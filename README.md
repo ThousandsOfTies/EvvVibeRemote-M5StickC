@@ -7,8 +7,8 @@ This Product is based on [`GarVibeRemote-M5StickC`](https://github.com/Thousands
 Git submodules. The Product keeps the board profile and wiring used by the
 original deployment and simulation tools.
 
-Clone with submodules and install the Embedded Workbench Python package.
-From the Product root, use:
+Clone with submodules and install the Embedded Workbench Python package in
+Linux or WSL. From the Product root, use:
 
 ```sh
 git submodule update --init --recursive
@@ -17,9 +17,8 @@ evv product build
 evv product build --for simulation
 ```
 
-Run shell build hooks from Linux or WSL.
-
-These build commands produce local artifacts. See the original Product instructions below for environment prerequisites and deployment.
+Both builds use `artifacts/from-codespace` for their output. See the original
+Product instructions below for environment prerequisites and deployment.
 
 ## GarVibeRemote-M5StickC
 共通アプリのリポジトリ移行については[移行メモ](docs/REPOSITORY_RENAME.md)を参照してください。
