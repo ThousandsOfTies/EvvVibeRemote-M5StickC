@@ -24,5 +24,9 @@
     "sources": ["vibe-remote/device-app/DeviceApplication.cpp", "vibe-remote/compact-ui/CompactUi.cpp"],
     "includes": ["vibe-remote/device-app", "vibe-remote/compact-ui", "vibe-remote/touch-ui"]
   },
-  "launch": {"entrypoint": "firmware/stickc-plus2/src/main.cpp", "simulation": "simulation/host-server.cjs"}
+  "launch": {"entrypoint": "firmware/stickc-plus2/src/main.cpp", "simulation": "simulation/host-server.cjs"},
+  "evv": {
+    "target_build": "scripts/gar_target_artifact.py",
+    "simulation_build": "scripts/product-sim-build.sh"
+  }
 }
