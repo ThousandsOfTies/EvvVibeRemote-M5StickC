@@ -27,6 +27,11 @@
   "launch": {"entrypoint": "firmware/stickc-plus2/src/main.cpp", "simulation": "simulation/host-server.cjs"},
   "evv": {
     "target_build": "scripts/gar_target_artifact.py",
-    "simulation_build": "scripts/product-sim-build.sh"
+    "simulation_build": ["scripts/gar_sim_artifact.py", "--evv"],
+    "simulator": {
+      "run": ["artifacts/evv/simulation/files/host/host-server.cjs", "--port", "8772"],
+      "health_url": "http://127.0.0.1:8772/health",
+      "test": "scripts/evv-sim-test.py"
+    }
   }
 }

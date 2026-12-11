@@ -22,8 +22,8 @@ RUNTIME_FILES = ('lvgl-ui.mjs', 'lvgl-ui.wasm', 'build.json')
 DISPLAY = product().profile['resources']['display']
 
 
-def publish_bundle():
-    output = invalidate_output()
+def publish_bundle(directory=None):
+    output = invalidate_output(directory)
     simulation = ROOT / 'simulation'
     for relative in (*PANEL_FILES, *SERVER_FILES, *('runtime/' + name for name in RUNTIME_FILES)):
         source = require_plain_path(simulation / relative)
@@ -75,19 +75,24 @@ def publish_bundle():
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', nargs='?', choices=['build', 'clean'], default='build')
+    parser.add_argument('--evv', action='store_true', help='Use the Embedded Workbench simulation output')
     args = parser.parse_args(argv)
+    directory = ROOT / 'artifacts/evv/simulation' if args.evv else None
     try:
-        invalidate_output()
+        invalidate_output(directory)
         if args.action == 'clean':
-            clean_output()
+            clean_output(directory)
             return 0
         if os.environ.get('GAR_SIM_ENVIRONMENT', 'host_process') != 'host_process':
             raise BuildError('Select GAR SimulationEnvironment=host_process.')
-        subprocess.run([sys.executable, str(ROOT / 'scripts/build.py'), '--bootstrap'], check=True)
+        command = [sys.executable, str(ROOT / 'scripts/build.py')]
+        if not args.evv or not shutil.which('emcc'):
+            command.append('--bootstrap')
+        subprocess.run(command, check=True)
         # Keep the focused UI regression suite runnable without exposing its
         # direct state-injection ABI in the deployed application.
-        subprocess.run([sys.executable, str(ROOT / 'scripts/build.py'), '--bootstrap', '--ui-only'], check=True)
-        output = publish_bundle()
+        subprocess.run([*command, '--ui-only'], check=True)
+        output = publish_bundle(directory)
         print(f'GAR portable simulator ready: {output}')
         return 0
     except (BuildError, ValueError, OSError, subprocess.SubprocessError) as error:

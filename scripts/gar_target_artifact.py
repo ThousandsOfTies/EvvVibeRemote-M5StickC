@@ -39,8 +39,8 @@ def require_plain_path(path):
     return path
 
 
-def checked_output():
-    output = require_plain_path(output_directory())
+def checked_output(directory=None):
+    output = require_plain_path(directory if directory is not None else output_directory())
     if not output.resolve().is_relative_to(ROOT.resolve()) or output == ROOT.resolve():
         raise BuildError('Artifact output must stay inside this Product workspace.')
     if output.exists() and not output.is_dir():
@@ -48,8 +48,8 @@ def checked_output():
     return output
 
 
-def invalidate_output():
-    output = checked_output()
+def invalidate_output(directory=None):
+    output = checked_output(directory)
     manifest = require_plain_path(output / 'artifact.json')
     # A failed build must not leave a previous staging manifest available for capture.
     manifest.unlink(missing_ok=True)
@@ -171,8 +171,8 @@ def publish_bundle(build_dir, packages_dir):
     return output
 
 
-def clean_output():
-    output = invalidate_output()
+def clean_output(directory=None):
+    output = invalidate_output(directory)
     if output.exists():
         with tempfile.TemporaryDirectory(prefix='.gar-target-clean-', dir=output.parent) as temporary:
             output.rename(Path(temporary) / 'previous')
