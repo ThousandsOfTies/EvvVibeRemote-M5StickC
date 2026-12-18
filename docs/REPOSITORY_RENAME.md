@@ -4,10 +4,10 @@
 
 | 旧名 | 新名 |
 | --- | --- |
-| `gar-vibe-ui` | `gar-vibe-remote` |
-| `sources/gar-vibe-ui` | `sources/gar-vibe-remote` |
+| `gar-vibe-remote` | `evv-app-vibe-remote` |
+| `sources/gar-vibe-remote` | `repos/app` |
 
-Product名は `GarVibeRemote-M5StickC` のままです。サブモジュールのURL、ビルド、導入処理、テストも新しい配置先を参照します。GitHub側の改名で履歴は維持しています。
+Product名は `EvvVibeRemote-M5StickC` のままです。サブモジュールのURL、ビルド、導入処理、テストも新しい配置先を参照します。GitHub側の改名で履歴は維持しています。
 
 既存の作業内容を保存してからProductを更新し、`git submodule sync --recursive` と
 `git submodule update --init --recursive` を実行してください。

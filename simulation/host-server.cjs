@@ -89,7 +89,7 @@ async function createHostServer(options={}) {
 async function main() {
   const args=process.argv.slice(2),root=path.resolve(argument(args,'--root',__dirname));
   const bundled=path.join(root,'gar-components');
-  const componentsRoot=argument(args,'--components',await fs.access(bundled).then(()=>bundled,()=>path.join(root,'../sources/gar-tools/web-simulator/components')));
+  const componentsRoot=argument(args,'--components',await fs.access(bundled).then(()=>bundled,()=>path.join(root,'../repos/tools/web-simulator/components')));
   const running=await createHostServer({root,componentsRoot,
     host:argument(args,'--host','127.0.0.1'),port:Number(argument(args,'--port','8772')),
     buildId:argument(args,'--build-id',process.env.GAR_BUILD_ID??'development'),

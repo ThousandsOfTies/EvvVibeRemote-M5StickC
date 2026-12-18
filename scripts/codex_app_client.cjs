@@ -1,4 +1,4 @@
-const { CodexAppClient: SharedClient } = require('../sources/gar-vibe-remote/vibe-remote/pc/codex_app_client.cjs');
+const { CodexAppClient: SharedClient } = require('../repos/app/vibe-remote/pc/codex_app_client.cjs');
 const { NativeChatReply } = require('./native_chat_reply.cjs');
 
 class CodexAppClient extends SharedClient {

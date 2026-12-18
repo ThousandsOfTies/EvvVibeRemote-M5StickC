@@ -64,9 +64,9 @@ flowchart TB
 
 WebPanelはアプリの状態を独自に計算しません。シナリオも`hello`→`sessions`、
 定期的な`ping`、回答後の`ack`をバイト通信路へ流します。
-共有部品は`sources/gar-tools/web-simulator/components/`、Productの意味と模擬PCは
+共有部品は`repos/tools/web-simulator/components/`、Productの意味と模擬PCは
 `simulation/host-controller.cjs`、HTTPは`host-server.cjs`、表示の接続は`adapter.mjs`です。
-共通アプリは`sources/gar-vibe-remote/vibe-remote/device-app/`に置きます。
+共通アプリは`repos/app/vibe-remote/device-app/`に置きます。
 実機のI/Oは独立した基板submodule、Productの`main.cpp`はそのcallback接続です。
 画面寸法は基板プロファイル、LVGLメモリ量と識別名は`product.json`から読みます。
 [コンポジション](COMPOSITION.md)に構成と生成物をまとめています。

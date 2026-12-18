@@ -1,6 +1,6 @@
 ---
 name: stickc-setup
-description: Set up or reconnect GarVibeRemote-M5StickC on Windows, including Plus2 firmware, Bluetooth Classic SPP or USB, the PC status bridge and monitoring hooks. Use for installation, migration or OFFLINE diagnosis. BLE is not implemented.
+description: Set up or reconnect EvvVibeRemote-M5StickC on Windows, including Plus2 firmware, Bluetooth Classic SPP or USB, the PC status bridge and monitoring hooks. Use for installation, migration or OFFLINE diagnosis. BLE is not implemented.
 ---
 
 # StickC setup

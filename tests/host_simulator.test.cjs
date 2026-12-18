@@ -86,7 +86,7 @@ test('an acknowledgement remains attached to the original session after navigati
 });
 
 test('HTTP panel exposes matching process identity and true pixels, and restricts static and cross-origin access',async t=>{
-  const server=await createHostServer({root,componentsRoot:path.resolve(root,'../sources/gar-tools/web-simulator/components'),port:0,buildId:'test-build',instanceId:'test-instance',manualClock:true});
+  const server=await createHostServer({root,componentsRoot:path.resolve(root,'../repos/tools/web-simulator/components'),port:0,buildId:'test-build',instanceId:'test-instance',manualClock:true});
   t.after(()=>server.close());const base=`http://127.0.0.1:${server.port}`;
   const health=await (await fetch(base+'/health')).json();
   assert.equal(health.ok,true);assert.equal(health.buildId,'test-build');assert.equal(health.instanceId,'test-instance');assert.equal(health.pid,process.pid);

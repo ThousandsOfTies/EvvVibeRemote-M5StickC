@@ -2,7 +2,6 @@
 
 ## Embedded Workbench
 
-This Product is based on [`GarVibeRemote-M5StickC`](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC).
 `product.json` pins the existing application, board and shared tools through
 Git submodules. The Product keeps the board profile and wiring used by the
 original deployment and simulation tools.
@@ -26,7 +25,7 @@ WASM は `artifacts/evv/simulation/` に出力されます。実機用のフラ�
 The target build writes to `artifacts/from-codespace`. See the original
 Product instructions below for environment prerequisites and deployment.
 
-## GarVibeRemote-M5StickC
+## EvvVibeRemote-M5StickC
 共通アプリのリポジトリ移行については[移行メモ](docs/REPOSITORY_RENAME.md)を参照してください。
 
 <p align="center">
@@ -48,13 +47,13 @@ GARは保存した成果物を検証して書き込みます。Codex監視・Blu
 ## アプリ・ツール・基板を組み合わせる構成
 
 構成の正本は[product.json](product.json)、詳細は[コンポジション](docs/COMPOSITION.md)です。
-この変更は`refactor/board-composition`ブランチにあります。
+この変更は`main`ブランチにあります。
 
 | 役割 | submodule | 内容 |
 | --- | --- | --- |
-| アプリ | `sources/gar-vibe-remote` | 画面と実機／PC共通のDeviceApplication |
-| 共通ツール | `sources/gar-tools` | 構成検査・ビルド・シミュレータ部品 |
-| 基板 | `sources/board-m5stickc-plus2` | 内蔵部品の仕様・ドライバ依存・Arduino I/O |
+| アプリ | `repos/app` | 画面と実機／PC共通のDeviceApplication |
+| 共通ツール | `repos/tools` | 構成検査・ビルド・シミュレータ部品 |
+| 基板 | `repos/board` | 内蔵部品の仕様・ドライバ依存・Arduino I/O |
 
 Productには、アプリの設定、使う部品名、基板I/Oとアプリの接続、PCのCodex連携、模擬シナリオを残します。
 GPIO番号や基板初期化を複製せず、実機とPCは同じアプリソースを使います。
@@ -63,7 +62,7 @@ GPIO番号や基板初期化を複製せず、実機とPCは同じアプリソ�
 ## AIに導入を頼む
 
 ローカルのファイルと端末を操作できるAIへ、このリポジトリのREADMEを渡し、次のように依頼してください。
-まだ取得していない場合は、[リポジトリ](https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC)のURLも渡します。
+まだ取得していない場合は、[リポジトリ](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC)のURLも渡します。
 
 ```text
 GarVibeRemote-M5StickCを、このWindows PCとM5StickC Plus2へ導入してください。
@@ -89,7 +88,7 @@ USBケーブルの接続、ペアリングの番号照合、Hookのレビュー�
 | ケーブル | 給電だけでなく**データ通信に対応したUSBケーブル** |
 | PCのツール | Git、Python 3.10以上、Node.js 24以上とnpm、インターネット接続 |
 | 監視対象 | ローカルで動くCodex。チャットの選択式質問連携はCodex Appを使用 |
-| ソースの取得 | 本リポジトリと、公開submoduleの[gar-vibe-remote](https://github.com/ThousandsOfTies/gar-vibe-remote)、[gar-tools](https://github.com/ThousandsOfTies/gar-tools)、[gar-board-m5stickc-plus2](https://github.com/ThousandsOfTies/gar-board-m5stickc-plus2)をGitHubから取得できること |
+| ソースの取得 | 本リポジトリと、公開submoduleの[evv-app-vibe-remote](https://github.com/ThousandsOfTies/evv-app-vibe-remote)、[evv-tools](https://github.com/ThousandsOfTies/evv-tools)、[evv-board-m5stickc-plus2](https://github.com/ThousandsOfTies/evv-board-m5stickc-plus2)をGitHubから取得できること |
 
 共有ソースは公開submoduleです。`--recurse-submodules`で一緒に取得します。
 導入時にPlatformIOやVS Codeを別途セットアップする必要はありません。ファームウェアのビルドに必要なツールはスクリプトが専用環境へ準備します。
@@ -104,8 +103,8 @@ USBケーブルの接続、ペアリングの番号照合、Hookのレビュー�
 新規取得では次を使います。既存のcheckoutがある場合は、その作業内容を保持して再利用してください。
 
 ```powershell
-git clone --branch refactor/board-composition --recurse-submodules https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC.git
-cd GarVibeRemote-M5StickC
+git clone --recurse-submodules https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC.git
+cd EvvVibeRemote-M5StickC
 # submoduleを取得していない既存checkoutの場合:
 git submodule update --init --recursive
 ```
@@ -360,10 +359,10 @@ Node: host-server.cjs ── C++ DeviceApplication (WASM / LVGL 7)
                                     └─ 実機も同じDeviceApplicationを使用
 ```
 
-- `sources/gar-tools/web-simulator/components/m5stickc-plus2.mjs`：再利用可能な筐体・LCD境界・物理ボタン。
-- `sources/gar-vibe-remote/vibe-remote/compact-ui/`：C++によるLVGL描画、自動スクロール、状態の優先度による自動選択、セッション一覧、回答の選択と決定。
-- `sources/gar-vibe-remote/vibe-remote/device-app/DeviceApplication.cpp`：実機・PC共通のJSONL受信、所有権、接続期限、ペアリング、UI・回答連携。
-- `sources/board-m5stickc-plus2/arduino/`：実機のM5・USB・SPP・LCD・時計のI/O。
+- `repos/tools/web-simulator/components/m5stickc-plus2.mjs`：再利用可能な筐体・LCD境界・物理ボタン。
+- `repos/app/vibe-remote/compact-ui/`：C++によるLVGL描画、自動スクロール、状態の優先度による自動選択、セッション一覧、回答の選択と決定。
+- `repos/app/vibe-remote/device-app/DeviceApplication.cpp`：実機・PC共通のJSONL受信、所有権、接続期限、ペアリング、UI・回答連携。
+- `repos/board/arduino/`：実機のM5・USB・SPP・LCD・時計のI/O。
 - `firmware/stickc-plus2/src/main.cpp`：基板I/Oと共通アプリのcallback接続。
 - `simulation/host-entry.cpp`：共通アプリとPC実行環境をつなぐバイト列・時間・ボタン・描画のAPI。
 - `simulation/host-server.cjs` / `host-controller.cjs`：HTTP入出力とProduct固有の模擬PC・シナリオ。
@@ -414,12 +413,12 @@ node --test tests/pc_runtime.test.cjs
 node --test tests/native_chat_reply.test.cjs
 python -m unittest discover -s tests -p 'test_*.py' -v
 # Emscripten有効時の通信部品テスト（生成先は.cache内）
-em++ -std=c++17 -Isources/gar-vibe-remote/vibe-remote/device-app sources/gar-vibe-remote/tests/device_link.cpp -sSINGLE_FILE=1 -sENVIRONMENT=node -sEXIT_RUNTIME=1 -o .cache/device-link-test.cjs
+em++ -std=c++17 -Irepos/app/vibe-remote/device-app repos/app/tests/device_link.cpp -sSINGLE_FILE=1 -sENVIRONMENT=node -sEXIT_RUNTIME=1 -o .cache/device-link-test.cjs
 node .cache/device-link-test.cjs
 # 共通部品の単体例（別ポートで起動）
-python sources/gar-tools/web-simulator/serve.py --panel sources/gar-tools/web-simulator/examples/stickc-parts --port 8773
+python repos/tools/web-simulator/serve.py --panel repos/tools/web-simulator/examples/stickc-parts --port 8773
 # 共通部品のブラウザ試験
-python sources/gar-tools/web-simulator/serve.py --panel sources/gar-tools/web-simulator/tests/stickc-browser --port 8774
+python repos/tools/web-simulator/serve.py --panel repos/tools/web-simulator/tests/stickc-browser --port 8774
 ```
 
 UI試験は実際のWASMとLVGL描画を使い、文字欠落、スクロール速度と位置保持、C／Aの選択と決定、
@@ -439,4 +438,4 @@ PC側の試験は隔離した設定・仮の接続を使い、設定検証、起
 著作権表示とライセンス文を残す条件で、使用・改変・再配布・商用利用を認めます。
 
 submoduleと依存ライブラリには、それぞれの利用条件が適用されます。本体のMITをそれらへ上書きしません。
-日本語フォントのデータは[SIL Open Font License 1.1](sources/gar-vibe-remote/vibe-remote/touch-ui/OFL.txt)です。
+日本語フォントのデータは[SIL Open Font License 1.1](repos/app/vibe-remote/touch-ui/OFL.txt)です。

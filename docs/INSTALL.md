@@ -1,6 +1,6 @@
 # WindowsでPC側の導入を準備する
 
-対象は **GarVibeRemote-M5StickC / M5StickC Plus2** です。旧Productの導入支援から、
+対象は **EvvVibeRemote-M5StickC / M5StickC Plus2** です。旧Productの導入支援から、
 PCの設定生成・Hook登録・診断・通信試験を移植しました。Copilot監視は含めていません。
 
 PC側の設定と、[縦画面用のSPP／USB実機版](../firmware/stickc-plus2/README.md)を準備できます。

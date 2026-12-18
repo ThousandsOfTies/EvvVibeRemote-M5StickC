@@ -1,1 +1,1 @@
-module.exports = require('../sources/gar-vibe-remote/vibe-remote/pc/device_protocol.cjs');
+module.exports = require('../repos/app/vibe-remote/pc/device_protocol.cjs');

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "id": "garviberemote-m5stickc",
   "components": {
-    "application": "sources/gar-vibe-remote",
-    "tools": "sources/gar-tools",
-    "board": "sources/board-m5stickc-plus2"
+    "application": "repos/app",
+    "tools": "repos/tools",
+    "board": "repos/board"
   },
   "board_profile": "arduino-esp32",
   "hardware": {"binding": "hardware/binding.json"},

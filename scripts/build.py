@@ -121,7 +121,7 @@ def main():
     display = selected.profile['resources']['display']
     output = args.output or ROOT / ('simulation/ui-runtime' if args.ui_only else 'simulation/runtime')
     config = firmware / 'include/stickc_lv_conf.h'
-    command = [sys.executable, str(ROOT / 'sources/gar-tools/web-simulator/build_lvgl.py'),
+    command = [sys.executable, str(ROOT / 'repos/tools/web-simulator/build_lvgl.py'),
                '--lvgl', str(deps['lvgl']), '--json-library', str(deps['ArduinoJson']),
                '--app', str(app), '--config', str(config),
                '--source', str(app.parent / 'touch-ui/vibe_jp_16.c'), '--app-api', 'minimal',

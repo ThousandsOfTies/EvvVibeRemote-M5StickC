@@ -143,7 +143,7 @@ class SetupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);config=root/'private.json'
             settings.configure(config,project=root)
-            former=settings.APP.parent.with_name('gar-vibe-ui')/'vibe-remote/scripts/codex-hook.py'
+            former=root/'sources/gar-vibe-ui/vibe-remote/scripts/codex-hook.py'
             path=root/'.codex/hooks.json';path.parent.mkdir()
             path.write_text(json.dumps({'hooks':{'Stop':[{'hooks':[
                 {'type':'command','command':f'python "{former}" --config old'},

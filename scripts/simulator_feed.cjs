@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-const feed = require('../sources/gar-vibe-remote/vibe-remote/pc/simulator_feed.cjs');
+const feed = require('../repos/app/vibe-remote/pc/simulator_feed.cjs');
 const { compactState } = require('./device_protocol.cjs');
 const settings = { compactState, stateEndpoint: false };
 module.exports = { startSimulatorFeed: options => feed.startSimulatorFeed(options, settings) };

@@ -1,9 +1,9 @@
-[submodule "sources/gar-vibe-remote"]
-	path = sources/gar-vibe-remote
-	url = https://github.com/ThousandsOfTies/gar-vibe-remote.git
-[submodule "sources/gar-tools"]
-	path = sources/gar-tools
-	url = https://github.com/ThousandsOfTies/gar-tools.git
-[submodule "sources/board-m5stickc-plus2"]
-	path = sources/board-m5stickc-plus2
-	url = https://github.com/ThousandsOfTies/gar-board-m5stickc-plus2.git
+[submodule "repos/app"]
+	path = repos/app
+	url = https://github.com/ThousandsOfTies/evv-app-vibe-remote.git
+[submodule "repos/tools"]
+	path = repos/tools
+	url = https://github.com/ThousandsOfTies/evv-tools.git
+[submodule "repos/board"]
+	path = repos/board
+	url = https://github.com/ThousandsOfTies/evv-board-m5stickc-plus2.git

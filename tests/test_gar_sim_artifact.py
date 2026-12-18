@@ -32,10 +32,10 @@ class GarSimulationArtifactTests(unittest.TestCase):
         (runtime / 'lvgl-ui.wasm').write_bytes(b'\x00asm\x01\x00\x00\x00')
         (runtime / 'build.json').write_text(json.dumps({'width': 135, 'height': 240,
             'runtime': 'shared-device-application', 'applicationSourceHash': 'test-source'}))
-        tools = self.root / 'sources/gar-tools/web-simulator'
+        tools = self.root / 'repos/tools/web-simulator'
         tools.mkdir(parents=True)
-        shutil.copyfile(ROOT / 'sources/gar-tools/web-simulator/serve.py', tools / 'serve.py')
-        shutil.copytree(ROOT / 'sources/gar-tools/web-simulator/components', tools / 'components')
+        shutil.copyfile(ROOT / 'repos/tools/web-simulator/serve.py', tools / 'serve.py')
+        shutil.copytree(ROOT / 'repos/tools/web-simulator/components', tools / 'components')
         self.output = self.root / 'artifacts/from-codespace'
 
     def test_standalone_bundle_contains_shared_device_parts_without_settings_or_caches(self):

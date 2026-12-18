@@ -12,7 +12,7 @@ import sys
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT / 'sources/gar-vibe-remote/vibe-remote'
+APP = ROOT / 'repos/app/vibe-remote'
 PANEL = ROOT / 'simulation'
 EVENTS = ('SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PermissionRequest',
           'PostToolUse', 'Stop', 'Interrupt', 'SessionEnd')
@@ -129,11 +129,12 @@ def prepare_hooks(project: Path, config_path: Path, *, replace_product: Path | N
     original=copy.deepcopy(doc)
     # Only the explicit hooks command migrates this Product's former sender.
     # Merely updating the repository must not change active hook definitions.
-    former=APP.parent.with_name('gar-vibe-ui')/'vibe-remote/scripts/codex-hook.py'
-    senders=[sender,former]
+    former=ROOT/'sources/gar-vibe-ui/vibe-remote/scripts/codex-hook.py'
+    senders=[sender,former,ROOT/'sources/gar-vibe-remote/vibe-remote/scripts/codex-hook.py']
     if replace_product:
         legacy=[replace_product.resolve()/'sources'/name/'vibe-remote/scripts/codex-hook.py'
                 for name in ('gar-vibe-remote','gar-vibe-ui')]
+        legacy.append(replace_product.resolve()/'repos/app/vibe-remote/scripts/codex-hook.py')
         if not any(path.is_file() for path in legacy):raise SetupError('置換元Productの送信スクリプトが見つかりません。')
         senders.extend(legacy)
     args=[sys.executable,str(sender), '--config',str(config_path.resolve())]

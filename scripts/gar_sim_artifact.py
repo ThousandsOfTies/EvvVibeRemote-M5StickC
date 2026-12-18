@@ -37,7 +37,7 @@ def publish_bundle(directory=None):
     wasm = (simulation / 'runtime/lvgl-ui.wasm').read_bytes()
     if not wasm.startswith(b'\x00asm\x01\x00\x00\x00'):
         raise BuildError('Simulator runtime is not a WebAssembly 1 module.')
-    spec = importlib.util.spec_from_file_location('gar_panel_export', ROOT / 'sources/gar-tools/web-simulator/serve.py')
+    spec = importlib.util.spec_from_file_location('gar_panel_export', ROOT / 'repos/tools/web-simulator/serve.py')
     server = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(server)
     output.parent.mkdir(parents=True, exist_ok=True)

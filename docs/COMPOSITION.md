@@ -5,18 +5,18 @@
 
 | 役割 | submodule | 所有するもの |
 | --- | --- | --- |
-| アプリ | `sources/gar-vibe-remote` | CompactUi、JSONL、USB/SPPの所有権・期限、ペアリング確認、回答の生成 |
-| 共通機構 | `sources/gar-tools` | 構成検査、ビルド環境の準備・実行、シミュレータ部品・LVGLのPCビルド |
-| 基板 | `sources/board-m5stickc-plus2` | LCD・ボタン・電源端子、Flash、M5系ドライバ依存、Arduino用のLCD/USB/SPP/電池/ボタンI/O |
+| アプリ | `repos/app` | CompactUi、JSONL、USB/SPPの所有権・期限、ペアリング確認、回答の生成 |
+| 共通機構 | `repos/tools` | 構成検査、ビルド環境の準備・実行、シミュレータ部品・LVGLのPCビルド |
+| 基板 | `repos/board` | LCD・ボタン・電源端子、Flash、M5系ドライバ依存、Arduino用のLCD/USB/SPP/電池/ボタンI/O |
 
 ```text
-GarVibeRemote-M5StickC/
+EvvVibeRemote-M5StickC/
   product.json                   組み合わせ・アプリの設定・ビルド対象
   hardware/binding.json          利用する基板内蔵部品の名前
-  sources/
-    gar-vibe-remote/              共通アプリ
-    gar-tools/                    共通機構
-    board-m5stickc-plus2/          独立した基板リポジトリ
+  repos/
+    app/                              共通アプリ
+    tools/                        共通機構
+    board/                         独立した基板リポジトリ
   firmware/stickc-plus2/
     platformio.ini               生成済み基板設定＋アプリ依存
     src/main.cpp                 基板I/Oとアプリcallbackの接続
@@ -31,8 +31,8 @@ GarVibeRemote-M5StickC/
 PRをマージする前に新規取得する場合は、この変更のブランチを指定します。
 
 ```sh
-git clone --branch refactor/board-composition --recurse-submodules https://github.com/ThousandsOfTies/GarVibeRemote-M5StickC.git
-cd GarVibeRemote-M5StickC
+git clone --recurse-submodules https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC.git
+cd EvvVibeRemote-M5StickC
 python tools/product.py describe
 python tools/product.py validate
 python tools/product.py prepare
