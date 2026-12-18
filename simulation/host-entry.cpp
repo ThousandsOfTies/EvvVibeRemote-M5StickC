@@ -2,7 +2,7 @@
 // gar_app_tick() owns the clock; do not additionally call gar_lv_tick().
 #include "DeviceApplication.h"
 #include "application_config.h"
-#include "gar_board_config.h"
+#include "evv_board_config.h"
 #include <deque>
 
 namespace {
@@ -10,7 +10,7 @@ std::deque<std::string> outgoing;
 std::string snapshot,result;
 vibe::DeviceApplication::Hardware facts;
 vibe::DeviceApplication app(
-  {gar_application::device,gar_application::firmware,gar_application::bluetooth_name,gar_application::source_prefix},
+  {evv_application::device,evv_application::firmware,evv_application::bluetooth_name,evv_application::source_prefix},
   [](vibe::Transport link,const std::string& data) {
     JsonDocument document;document["transport"]=vibe::name(link);document["data"]=data;
     std::string packet;serializeJson(document,packet);outgoing.push_back(std::move(packet));
@@ -25,7 +25,7 @@ vibe::Transport transport(int link) {
 }
 extern "C" {
 void gar_app_init() {
-  facts.width=gar_board::display::width;facts.height=gar_board::display::height;
+  facts.width=evv_board::display::width;facts.height=evv_board::display::height;
   facts.battery=82;facts.sppReady=true;app.begin(facts);app.step();lv_task_handler();
 }
 void gar_app_tick(unsigned elapsed) {

@@ -18,12 +18,12 @@ class ProductCompositionTests(unittest.TestCase):
         self.assertEqual(selected.data['build']['sources'], [
             'vibe-remote/device-app/DeviceApplication.cpp', 'vibe-remote/compact-ui/CompactUi.cpp'])
         self.assertTrue((app / selected.data['build']['sources'][0]).is_file())
-        self.assertIn('gar_application', (generated / 'application_config.h').read_text(encoding='utf-8'))
+        self.assertIn('evv_application', (generated / 'application_config.h').read_text(encoding='utf-8'))
         self.assertIn('BluetoothSerial', (generated / 'board.ini').read_text(encoding='utf-8'))
-        sources = (generated / 'gar_composed_sources.h').read_text(encoding='utf-8')
+        sources = (generated / 'evv_composed_sources.h').read_text(encoding='utf-8')
         self.assertEqual(3, sources.count('#include'))
         self.assertIn((ROOT / 'repos/board').as_posix() + '/', sources)
-        self.assertIn('#define LV_MEM_SIZE GAR_APPLICATION_LVGL_HEAP_BYTES',
+        self.assertIn('#define LV_MEM_SIZE EVV_APPLICATION_LVGL_HEAP_BYTES',
                       (ROOT / 'firmware/stickc-plus2/include/stickc_lv_conf.h').read_text(encoding='utf-8'))
         self.assertEqual(49152, selected.data['application']['lvgl_heap_bytes'])
 

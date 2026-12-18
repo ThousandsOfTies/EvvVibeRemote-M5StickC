@@ -23,7 +23,7 @@ async function createHostServer(options={}) {
   const componentsRoot=path.resolve(options.componentsRoot??path.join(root,'gar-components'));
   const app=options.module??await loadApplication(options.runtimeRoot??path.join(root,'runtime'));
   const controller=createSimulationController(app);
-  const buildId=options.buildId??process.env.GAR_BUILD_ID??'development';
+  const buildId=options.buildId??process.env.EVV_BUILD_ID??'development';
   const instanceId=options.instanceId??'development';
   if(typeof buildId!=='string'||!buildId||typeof instanceId!=='string'||!instanceId)throw Error('Invalid runtime identity');
   const host=options.host??'127.0.0.1';
@@ -92,7 +92,7 @@ async function main() {
   const componentsRoot=argument(args,'--components',await fs.access(bundled).then(()=>bundled,()=>path.join(root,'../repos/tools/web-simulator/components')));
   const running=await createHostServer({root,componentsRoot,
     host:argument(args,'--host','127.0.0.1'),port:Number(argument(args,'--port','8772')),
-    buildId:argument(args,'--build-id',process.env.GAR_BUILD_ID??'development'),
+    buildId:argument(args,'--build-id',process.env.EVV_BUILD_ID??'development'),
     instanceId:argument(args,'--instance-id','development')});
   console.log(JSON.stringify({event:'simulator-started',url:`http://127.0.0.1:${running.port}/`,pid:process.pid}));
   for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>running.close().then(()=>process.exit(0)));

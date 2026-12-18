@@ -13,7 +13,7 @@ import gar_target_artifact as target
 sys.path.pop(0)
 
 
-class GarSimulationArtifactTests(unittest.TestCase):
+class EvvSimulationArtifactTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

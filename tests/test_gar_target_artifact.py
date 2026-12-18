@@ -35,7 +35,7 @@ def partitions(size=0x300000):
     return table + b'\xff' * (3072 - len(table))
 
 
-class GarTargetArtifactTests(unittest.TestCase):
+class EvvTargetArtifactTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

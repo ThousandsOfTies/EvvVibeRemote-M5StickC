@@ -1,12 +1,12 @@
 // Product composition: board I/O -> portable application. No pin/driver facts.
 #include <Arduino.h>
-#include "GarStickCPlus2.h"
+#include "EvvStickCPlus2.h"
 #include "DeviceApplication.h"
 #include "application_config.h"
 
 namespace {
 namespace board = gar::stickc_plus2;
-namespace config = gar_application;
+namespace config = evv_application;
 vibe::Transport transport(board::Link link) {
   return link==board::Link::usb?vibe::Transport::usb:vibe::Transport::spp;
 }
