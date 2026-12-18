@@ -65,7 +65,7 @@ GPIO番号や基板初期化を複製せず、実機とPCは同じアプリソ�
 まだ取得していない場合は、[リポジトリ](https://github.com/ThousandsOfTies/EvvVibeRemote-M5StickC)のURLも渡します。
 
 ```text
-GarVibeRemote-M5StickCを、このWindows PCとM5StickC Plus2へ導入してください。
+EvvVibeRemote-M5StickCを、このWindows PCとM5StickC Plus2へ導入してください。
 README.mdの「導入を担当するAIへ」と、そこから参照される手順書を読んで進めてください。
 シミュレータは省略し、実機での状態監視と、このCodexチャットの選択式質問への回答まで接続してください。
 既存アプリをバックアップしてから、このリポジトリのPlus2用ファームウェアを書き込んでください。
